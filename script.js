@@ -10,7 +10,7 @@
   });
 
   function activateTab(tabName, updateHash) {
-    var target = validTabs.indexOf(tabName) !== -1 ? tabName : 'home';
+    var target = validTabs.indexOf(tabName) !== -1 ? tabName : 'about';
 
     tabButtons.forEach(function (btn) {
       var isActive = btn.getAttribute('data-tab') === target;
@@ -24,7 +24,7 @@
     });
 
     if (updateHash) {
-      var nextHash = target === 'home' ? '' : '#' + target;
+      var nextHash = target === 'about' ? '' : '#' + target;
       if (window.location.hash !== nextHash) {
         if (nextHash) {
           window.history.replaceState(null, '', nextHash);
@@ -43,7 +43,7 @@
 
   function syncFromHash() {
     var hash = window.location.hash.replace(/^#/, '').toLowerCase();
-    activateTab(hash || 'home', false);
+    activateTab(hash || 'about', false);
   }
 
   window.addEventListener('hashchange', syncFromHash);
