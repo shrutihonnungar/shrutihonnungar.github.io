@@ -3,8 +3,140 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>shrutihonnungar.github.io</title>
+  <title>Shruti Honnungar</title>
+  <meta name="description" content="Shruti Honnungar — personal website." />
+  <meta property="og:title" content="Shruti Honnungar" />
+  <meta property="og:type" content="website" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d111a'/%3E%3Ccircle cx='46' cy='18' r='2.5' fill='%23d9b57c'/%3E%3Ctext x='48%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23e8ecf2'%3ES%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+    <header class="site-header" id="site-header">
+      <nav class="site-nav" aria-label="Sections" role="tablist">
+        <button
+          type="button"
+          class="tab-link active"
+          role="tab"
+          id="tab-home"
+          data-tab="home"
+          aria-selected="true"
+          aria-controls="panel-home"
+        >Home</button>
+        <button
+          type="button"
+          class="tab-link"
+          role="tab"
+          id="tab-work"
+          data-tab="work"
+          aria-selected="false"
+          aria-controls="panel-work"
+        >Work</button>
+        <button
+          type="button"
+          class="tab-link"
+          role="tab"
+          id="tab-art"
+          data-tab="art"
+          aria-selected="false"
+          aria-controls="panel-art"
+        >Art</button>
+        <button
+          type="button"
+          class="tab-link"
+          role="tab"
+          id="tab-notes"
+          data-tab="notes"
+          aria-selected="false"
+          aria-controls="panel-notes"
+        >Notes</button>
+        <button
+          type="button"
+          class="tab-link"
+          role="tab"
+          id="tab-about"
+          data-tab="about"
+          aria-selected="false"
+          aria-controls="panel-about"
+        >About</button>
+      </nav>
+
+      <button
+        type="button"
+        class="motion-toggle"
+        id="motion-toggle"
+        aria-pressed="false"
+        title="Toggle background animation"
+      >
+        <span class="motion-dot" aria-hidden="true"></span>
+        <span id="motion-label">Sky: On</span>
+      </button>
+    </header>
+
+    <main class="site-main">
+      <section
+        id="panel-home"
+        class="tab-panel active"
+        role="tabpanel"
+        aria-labelledby="tab-home"
+      >
+        <h1 class="hero-name">Shruti Honnungar</h1>
+      </section>
+
+      <section
+        id="panel-work"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-work"
+        hidden
+      >
+        <h2 class="section-heading">Work</h2>
+      </section>
+
+      <section
+        id="panel-art"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-art"
+        hidden
+      >
+        <h2 class="section-heading">Art</h2>
+      </section>
+
+      <section
+        id="panel-notes"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-notes"
+        hidden
+      >
+        <h2 class="section-heading">Notes</h2>
+      </section>
+
+      <section
+        id="panel-about"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-about"
+        hidden
+      >
+        <h2 class="section-heading">About</h2>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
