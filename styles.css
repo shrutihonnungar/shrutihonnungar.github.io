@@ -9,7 +9,7 @@
   --accent: #d9b57c;
   --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --max-w: 44rem;
+  --max-w: 46rem;
 }
 
 *,
@@ -170,8 +170,6 @@ button:focus-visible {
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 4rem 0 6rem;
 }
 
 .tab-panel {
@@ -179,6 +177,76 @@ button:focus-visible {
 }
 
 .tab-panel[hidden] {
+  display: none;
+}
+
+.tab-panel-centered {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 0 6rem;
+}
+
+.tab-panel-rail {
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 2.5rem;
+  padding: 2.25rem 0 4rem;
+}
+
+.subtopic-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  border-left: 1px solid var(--rule);
+  padding-left: 1rem;
+}
+
+.subtopic-link {
+  position: relative;
+  padding: 0.25rem 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+  transition: color 0.2s ease;
+}
+
+.subtopic-link::before {
+  content: "";
+  position: absolute;
+  left: -1rem;
+  top: 0.3rem;
+  bottom: 0.3rem;
+  width: 1px;
+  background-color: var(--accent);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.subtopic-link:hover {
+  color: var(--ink);
+}
+
+.subtopic-link.active {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.subtopic-link.active::before {
+  opacity: 1;
+}
+
+.rail-content {
+  min-width: 0;
+}
+
+.subtopic-panel[hidden] {
   display: none;
 }
 
@@ -190,23 +258,6 @@ button:focus-visible {
   line-height: 1.04;
   letter-spacing: -0.01em;
   color: var(--ink);
-}
-
-.section-heading {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2.25rem, 5vw, 3.25rem);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-}
-
-.section-intro {
-  margin: 0.75rem 0 2rem;
-  color: var(--ink-muted);
-  font-size: 0.975rem;
-  max-width: 34rem;
 }
 
 .games-list {
@@ -294,6 +345,28 @@ button:focus-visible {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .tab-panel-rail {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-top: 1.5rem;
+  }
+
+  .subtopic-rail {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+    border-left: 0;
+    border-bottom: 1px solid var(--rule);
+    padding-left: 0;
+    padding-bottom: 0.75rem;
+  }
+
+  .subtopic-link::before {
+    display: none;
   }
 }
 

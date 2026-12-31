@@ -57,20 +57,20 @@
           type="button"
           class="tab-link"
           role="tab"
-          id="tab-notes"
-          data-tab="notes"
-          aria-selected="false"
-          aria-controls="panel-notes"
-        >Notes</button>
-        <button
-          type="button"
-          class="tab-link"
-          role="tab"
           id="tab-play"
           data-tab="play"
           aria-selected="false"
           aria-controls="panel-play"
         >Play</button>
+        <button
+          type="button"
+          class="tab-link"
+          role="tab"
+          id="tab-notes"
+          data-tab="notes"
+          aria-selected="false"
+          aria-controls="panel-notes"
+        >Notes</button>
       </nav>
 
       <button
@@ -86,69 +86,105 @@
     </header>
 
     <main class="site-main">
+      <!-- About (centered hero) -->
       <section
         id="panel-about"
-        class="tab-panel active"
+        class="tab-panel tab-panel-centered"
         role="tabpanel"
         aria-labelledby="tab-about"
       >
         <h1 class="hero-name">Shruti Honnungar</h1>
       </section>
 
+      <!-- Work (left rail + empty content area) -->
       <section
         id="panel-work"
-        class="tab-panel"
+        class="tab-panel tab-panel-rail"
         role="tabpanel"
         aria-labelledby="tab-work"
         hidden
       >
-        <h2 class="section-heading">Work</h2>
+        <aside class="subtopic-rail" aria-label="Work subtopics">
+          <button type="button" class="subtopic-link active" data-subtopic="projects" aria-current="true">Projects</button>
+          <button type="button" class="subtopic-link" data-subtopic="experience">Experience</button>
+        </aside>
+        <div class="rail-content">
+          <div class="subtopic-panel" data-subtopic-panel="projects"></div>
+          <div class="subtopic-panel" data-subtopic-panel="experience" hidden></div>
+        </div>
       </section>
 
+      <!-- Art (left rail + empty content area) -->
       <section
         id="panel-art"
-        class="tab-panel"
+        class="tab-panel tab-panel-rail"
         role="tabpanel"
         aria-labelledby="tab-art"
         hidden
       >
-        <h2 class="section-heading">Art</h2>
+        <aside class="subtopic-rail" aria-label="Art subtopics">
+          <button type="button" class="subtopic-link active" data-subtopic="all" aria-current="true">All</button>
+          <button type="button" class="subtopic-link" data-subtopic="paint-sketch">Paint &amp; Sketch</button>
+          <button type="button" class="subtopic-link" data-subtopic="digital">Digital</button>
+          <button type="button" class="subtopic-link" data-subtopic="craft">Craft</button>
+        </aside>
+        <div class="rail-content">
+          <div class="subtopic-panel" data-subtopic-panel="all"></div>
+          <div class="subtopic-panel" data-subtopic-panel="paint-sketch" hidden></div>
+          <div class="subtopic-panel" data-subtopic-panel="digital" hidden></div>
+          <div class="subtopic-panel" data-subtopic-panel="craft" hidden></div>
+        </div>
       </section>
 
-      <section
-        id="panel-notes"
-        class="tab-panel"
-        role="tabpanel"
-        aria-labelledby="tab-notes"
-        hidden
-      >
-        <h2 class="section-heading">Notes</h2>
-      </section>
-
+      <!-- Play (left rail + Traditional Games) -->
       <section
         id="panel-play"
-        class="tab-panel"
+        class="tab-panel tab-panel-rail"
         role="tabpanel"
         aria-labelledby="tab-play"
         hidden
       >
-        <h2 class="section-heading">Play</h2>
-        <p class="section-intro">
-          Traditional and historical board games playable directly in the browser.
-        </p>
-
-        <div class="games-list">
-          <article class="game-card">
-            <span class="game-meta">Sri Lanka &amp; South India</span>
-            <h3 class="game-title">Peralikatuma / Kotu Ellima</h3>
-            <p class="game-desc">
-              A 49-point &ldquo;war enclosure&rdquo; strategy game combining a 5&times;5 Alquerque grid with four triangular fortresses, chain-jumping captures, 23- or 24-stone setups, and AI or 2-player local play.
-            </p>
-            <div class="game-actions">
-              <a class="game-link game-link-primary" href="/board-games/games/peralikatuma.html">Play game &rarr;</a>
-              <a class="game-link" href="https://github.com/shrutihonnungar/board-games" target="_blank" rel="noopener noreferrer">Source &amp; collection &#8599;</a>
+        <aside class="subtopic-rail" aria-label="Play subtopics">
+          <button type="button" class="subtopic-link active" data-subtopic="traditional-games" aria-current="true">Traditional Games</button>
+        </aside>
+        <div class="rail-content">
+          <div class="subtopic-panel" data-subtopic-panel="traditional-games">
+            <div class="games-list">
+              <article class="game-card">
+                <span class="game-meta">Sri Lanka &amp; South India</span>
+                <h3 class="game-title">Peralikatuma / Kotu Ellima</h3>
+                <p class="game-desc">
+                  A 49-point &ldquo;war enclosure&rdquo; strategy game combining a 5&times;5 Alquerque grid with four triangular fortresses, chain-jumping captures, 23- or 24-stone setups, and AI or 2-player local play.
+                </p>
+                <div class="game-actions">
+                  <a class="game-link game-link-primary" href="/board-games/games/peralikatuma.html">Play game &rarr;</a>
+                  <a class="game-link" href="https://github.com/shrutihonnungar/board-games" target="_blank" rel="noopener noreferrer">Source &amp; collection &#8599;</a>
+                </div>
+              </article>
             </div>
-          </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Notes (left rail + empty content area) -->
+      <section
+        id="panel-notes"
+        class="tab-panel tab-panel-rail"
+        role="tabpanel"
+        aria-labelledby="tab-notes"
+        hidden
+      >
+        <aside class="subtopic-rail" aria-label="Notes subtopics">
+          <button type="button" class="subtopic-link active" data-subtopic="all" aria-current="true">All</button>
+          <button type="button" class="subtopic-link" data-subtopic="thoughts">Thoughts</button>
+          <button type="button" class="subtopic-link" data-subtopic="sci-fi">Sci-Fi</button>
+          <button type="button" class="subtopic-link" data-subtopic="poems">Poems</button>
+        </aside>
+        <div class="rail-content">
+          <div class="subtopic-panel" data-subtopic-panel="all"></div>
+          <div class="subtopic-panel" data-subtopic-panel="thoughts" hidden></div>
+          <div class="subtopic-panel" data-subtopic-panel="sci-fi" hidden></div>
+          <div class="subtopic-panel" data-subtopic-panel="poems" hidden></div>
         </div>
       </section>
     </main>

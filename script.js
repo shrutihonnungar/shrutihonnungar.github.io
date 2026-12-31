@@ -49,6 +49,27 @@
   window.addEventListener('hashchange', syncFromHash);
   syncFromHash();
 
+  // --- Left-rail subtopic switching ---
+  document.querySelectorAll('.tab-panel-rail').forEach(function (panel) {
+    var railLinks = panel.querySelectorAll('.subtopic-link');
+    var subPanels = panel.querySelectorAll('.subtopic-panel');
+
+    railLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        var target = link.getAttribute('data-subtopic');
+        railLinks.forEach(function (item) {
+          var isActive = item === link;
+          item.classList.toggle('active', isActive);
+          if (isActive) item.setAttribute('aria-current', 'true');
+          else item.removeAttribute('aria-current');
+        });
+        subPanels.forEach(function (sub) {
+          sub.hidden = sub.getAttribute('data-subtopic-panel') !== target;
+        });
+      });
+    });
+  });
+
   // --- Subtle ambient starfield + shooting stars + distant drifting spacecraft ---
   var canvas = document.getElementById('space-canvas');
   var ctx = canvas ? canvas.getContext('2d') : null;
