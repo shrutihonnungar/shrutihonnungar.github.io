@@ -62,6 +62,15 @@
           aria-selected="false"
           aria-controls="panel-notes"
         >Notes</button>
+        <button
+          type="button"
+          class="tab-link"
+          role="tab"
+          id="tab-games"
+          data-tab="games"
+          aria-selected="false"
+          aria-controls="panel-games"
+        >Games</button>
       </nav>
 
       <button
@@ -114,6 +123,33 @@
         hidden
       >
         <h2 class="section-heading">Notes</h2>
+      </section>
+
+      <section
+        id="panel-games"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-games"
+        hidden
+      >
+        <h2 class="section-heading">Games</h2>
+        <p class="section-intro">
+          Traditional and historical board games playable directly in the browser.
+        </p>
+
+        <div class="games-list">
+          <article class="game-card">
+            <span class="game-meta">Sri Lanka &amp; South India</span>
+            <h3 class="game-title">Peralikatuma / Kotu Ellima</h3>
+            <p class="game-desc">
+              A 49-point &ldquo;war enclosure&rdquo; strategy game combining a 5&times;5 Alquerque grid with four triangular fortresses, chain-jumping captures, 23- or 24-stone setups, and AI or 2-player local play.
+            </p>
+            <div class="game-actions">
+              <a class="game-link game-link-primary" href="/board-games/games/peralikatuma.html">Play game &rarr;</a>
+              <a class="game-link" href="https://github.com/shrutihonnungar/board-games" target="_blank" rel="noopener noreferrer">Source &amp; collection &#8599;</a>
+            </div>
+          </article>
+        </div>
       </section>
     </main>
   </div>

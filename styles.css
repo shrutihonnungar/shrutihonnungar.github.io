@@ -202,6 +202,90 @@ button:focus-visible {
   color: var(--ink);
 }
 
+.section-intro {
+  margin: 0.75rem 0 2rem;
+  color: var(--ink-muted);
+  font-size: 0.975rem;
+  max-width: 34rem;
+}
+
+.games-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.game-card {
+  padding: 1.35rem 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.game-card:hover {
+  border-color: rgba(217, 181, 124, 0.45);
+  transform: translateY(-1px);
+}
+
+.game-meta {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+
+.game-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.game-desc {
+  margin: 0.55rem 0 1.1rem;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.game-link {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.game-link:hover {
+  color: var(--ink);
+}
+
+.game-link-primary {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.game-link-primary:hover {
+  color: #ebd0a3;
+}
+
+.game-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
