@@ -66,6 +66,15 @@
           type="button"
           class="tab-link"
           role="tab"
+          id="tab-outdoors"
+          data-tab="outdoors"
+          aria-selected="false"
+          aria-controls="panel-outdoors"
+        >Outdoors</button>
+        <button
+          type="button"
+          class="tab-link"
+          role="tab"
           id="tab-notes"
           data-tab="notes"
           aria-selected="false"
@@ -177,6 +186,26 @@
               </article>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- Outdoors (left rail + empty content area) -->
+      <section
+        id="panel-outdoors"
+        class="tab-panel tab-panel-rail"
+        role="tabpanel"
+        aria-labelledby="tab-outdoors"
+        hidden
+      >
+        <aside class="subtopic-rail" aria-label="Outdoors subtopics">
+          <button type="button" class="subtopic-link active" data-subtopic="races" aria-current="true">Races</button>
+          <button type="button" class="subtopic-link" data-subtopic="trails">Trails</button>
+          <button type="button" class="subtopic-link" data-subtopic="peaks">Peaks</button>
+        </aside>
+        <div class="rail-content">
+          <div class="subtopic-panel" data-subtopic-panel="races"></div>
+          <div class="subtopic-panel" data-subtopic-panel="trails" hidden></div>
+          <div class="subtopic-panel" data-subtopic-panel="peaks" hidden></div>
         </div>
       </section>
 
