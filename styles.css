@@ -375,6 +375,33 @@ button:focus-visible {
   }
 }
 
+@keyframes fadeInSoft {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Wide screens: rail sits at the far left of the page, content stays centered */
+@media (min-width: 1100px) {
+  .tab-panel-rail {
+    grid-template-columns: minmax(0, 1fr);
+    animation-name: fadeInSoft;
+  }
+
+  .subtopic-rail {
+    position: fixed;
+    top: 8.1rem;
+    left: 2.5rem;
+    width: 11rem;
+    max-height: calc(100vh - 10rem);
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+}
+
 @media (max-width: 640px) {
   .tab-panel-rail {
     grid-template-columns: 1fr;
