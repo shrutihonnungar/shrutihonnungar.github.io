@@ -364,6 +364,50 @@ button:focus-visible {
   text-align: right;
 }
 
+.race-item--linked {
+  display: block;
+  padding: 0;
+}
+
+.race-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 0.9rem 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.race-item--linked:first-child .race-link {
+  padding-top: 0;
+}
+
+.race-link .race-name {
+  transition: color 0.2s ease;
+}
+
+.race-link:hover .race-name {
+  color: var(--accent);
+}
+
+.race-arrow {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.race-link:hover .race-arrow {
+  color: var(--accent);
+  transform: translate(1px, -1px);
+}
+
+.race-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
 .note-list {
   list-style: none;
   margin: 0;
