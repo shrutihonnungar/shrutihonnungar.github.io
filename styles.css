@@ -306,6 +306,64 @@ button:focus-visible {
   font-size: 0.95rem;
 }
 
+.race-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.race-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.race-item:first-child {
+  padding-top: 0;
+}
+
+.race-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.race-name {
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+.race-meta {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.race-stats {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.race-distance {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.race-time {
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  min-width: 4.1rem;
+  text-align: right;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
